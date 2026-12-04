@@ -41,8 +41,8 @@
 	function hudOff() { clearInterval(hudTimer); hudTimer = 0; if (hud && hud.parentNode) hud.parentNode.removeChild(hud); hud = null; hudText = ""; }
 	function hudTick() {                                                                            // hidden outside the voxel mode (no world / no position)
 		if (!hud) return;
-		const voxel = voxelActive(), p = voxel ? playerPos() : normalPos();                                // voxel world: body position + chunk; normal world: the player's position
-		if (!p) { if (hud.style.display !== "none") hud.style.display = "none"; return; }
+		const voxel = voxelActive(), p = voxel ? playerPos() : null;
+if (!p) { if (hud.style.display !== "none") hud.style.display = "none"; return; }
 		let t = "X " + p.x.toFixed(1) + "\nY " + (typeof p.y === "number" && isFinite(p.y) ? p.y.toFixed(1) : "-") + "\nZ " + p.z.toFixed(1);
 		if (voxel) { const s = chunkSize(); t += "\nchunk " + Math.floor(p.x / s) + ", " + Math.floor(p.z / s); }
 		if (hud.style.display === "none") hud.style.display = "";
